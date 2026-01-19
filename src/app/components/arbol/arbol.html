@@ -1,0 +1,38 @@
+<div class="container mt-5">
+  <h2>Arbol Json</h2>
+
+  <div class="comunidades">
+    <div class="mb-3">
+      <label class="form-label">1. Comunidad Autónoma:</label>
+      <select class="form-select" [(ngModel)]="ccaaSeleccionada" (change)="onCcaaChange()">
+        <option [ngValue]="null">-- Seleccione Comunidad --</option>
+        @for (ccaa of datosArbol(); track ccaa.code) {
+        <option [ngValue]="ccaa">{{ ccaa.label }}</option>
+        }
+      </select>
+    </div>
+  </div>
+
+
+  <div class="mb-3">
+    <label class="form-label">2. Provincia:</label>
+    <select class="form-select" [(ngModel)]="provSeleccionada" [disabled]="!ccaaSeleccionada" (change)="onProvChange()">
+      <option [ngValue]="null">-- Seleccione Provincia --</option>
+
+      @for (p of ccaaSeleccionada?.provinces; track p.code) {
+      <option [ngValue]="p">{{ p.label }}</option>
+      }
+    </select>
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">3. Población:</label>
+    <select class="form-select" [(ngModel)]="poblacionSeleccionada" [disabled]="!provSeleccionada">
+      <option [ngValue]="null">-- Seleccione Población --</option>
+
+      @for (pob of provSeleccionada?.towns; track pob.label) {
+      <option [ngValue]="pob">{{ pob.label }}</option>
+      }
+    </select>
+  </div>
+</div>

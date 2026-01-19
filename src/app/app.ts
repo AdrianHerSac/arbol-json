@@ -1,9 +1,10 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import {ArbolComponent} from './components/arbol/arbol';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, ArbolComponent],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
